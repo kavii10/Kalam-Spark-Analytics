@@ -1,0 +1,38 @@
+services:
+  - type: web
+    name: kalam-spark-analytics
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    pullRequestPreviewsEnabled: false
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Cache-Control
+        value: no-cache
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_SUPABASE_URL
+        value: https://fxtoqfskfexznbajwjaj.supabase.co
+      - key: VITE_SUPABASE_PUBLISHABLE_KEY
+        value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ4dG9xZnNrZmV4em5iYWp3amFqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYxNjA0NDksImV4cCI6MjEwMTczNjQ0OX0.6PAD97eRe_38VG0jqDH8TNBLwQOarej8FoL6be937z0
+      - key: VITE_MAIN_DB_URL
+        value: https://vnxchkdafuaiurvscvoy.supabase.co
+      - key: VITE_MAIN_DB_ANON_KEY
+        value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZueGNoa2RhZnVhaXVydnNjdm95Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzA5NjY5NzYsImV4cCI6MjA4NjU0Mjk3Nn0.t62QcmO8vOPDAtDAHecBFYaCd0ELnnJjLC0ir_xJ6P0
+      - key: VITE_APP_NAME
+        value: Kalam Spark Intelligence Console
+      - key: VITE_APP_VERSION
+        value: 1.0.0
+      - key: VITE_DEFAULT_TIMEZONE
+        value: Asia/Kolkata
+      - key: VITE_DEMO_MODE
+        value: false

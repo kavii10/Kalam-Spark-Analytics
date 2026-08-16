@@ -1,0 +1,71 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  darkMode: 'class',
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+      },
+      colors: {
+        brand: {
+          50:  '#f0f4ff',
+          100: '#e0eaff',
+          200: '#c7d9fe',
+          300: '#a5bffe',
+          400: '#8098fd',
+          500: '#6366f1',
+          600: '#4f46e5',
+          700: '#4338ca',
+          800: '#3730a3',
+          900: '#312e81',
+          950: '#1e1b4b',
+        },
+        surface: {
+          DEFAULT: '#0f0f1a',
+          50:  '#f8f8fc',
+          100: '#f0f0f8',
+          200: '#e0e0f0',
+          300: '#c0c0e0',
+          400: '#9090c0',
+          500: '#6060a0',
+          600: '#404080',
+          700: '#202060',
+          800: '#141430',
+          900: '#0f0f1a',
+          950: '#08080f',
+        },
+        positive: { DEFAULT: '#10b981', light: '#34d399', dark: '#059669' },
+        negative: { DEFAULT: '#ef4444', light: '#f87171', dark: '#dc2626' },
+        warning:  { DEFAULT: '#f59e0b', light: '#fbbf24', dark: '#d97706' },
+        info:     { DEFAULT: '#3b82f6', light: '#60a5fa', dark: '#2563eb' },
+      },
+      backgroundImage: {
+        'gradient-brand': 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%)',
+        'gradient-dark':  'linear-gradient(180deg, #0f0f1a 0%, #141430 100%)',
+        'gradient-card':  'linear-gradient(135deg, rgba(99,102,241,0.1) 0%, rgba(139,92,246,0.05) 100%)',
+      },
+      boxShadow: {
+        'card':   '0 1px 3px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.05)',
+        'card-hover': '0 4px 20px rgba(99,102,241,0.2), 0 0 0 1px rgba(99,102,241,0.3)',
+        'glow':   '0 0 20px rgba(99,102,241,0.4)',
+        'glow-sm':'0 0 10px rgba(99,102,241,0.3)',
+      },
+      animation: {
+        'fade-in':    'fadeIn 0.3s ease-out',
+        'slide-up':   'slideUp 0.3s ease-out',
+        'slide-in':   'slideIn 0.3s ease-out',
+        'pulse-slow': 'pulse 3s ease-in-out infinite',
+        'shimmer':    'shimmer 1.5s infinite',
+      },
+      keyframes: {
+        fadeIn:  { from: { opacity: '0' }, to: { opacity: '1' } },
+        slideUp: { from: { opacity: '0', transform: 'translateY(10px)' }, to: { opacity: '1', transform: 'translateY(0)' } },
+        slideIn: { from: { opacity: '0', transform: 'translateX(-10px)' }, to: { opacity: '1', transform: 'translateX(0)' } },
+        shimmer: { '0%': { backgroundPosition: '-200% 0' }, '100%': { backgroundPosition: '200% 0' } },
+      },
+    },
+  },
+  plugins: [],
+}
